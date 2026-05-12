@@ -62,6 +62,22 @@ const Login = () => {
           </div>
 
           <form onSubmit={handleSubmit}>
+            {error && (
+              <div className="error-alert">
+                <div className="error-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="11" stroke="currentColor" strokeWidth="2"/>
+                    <path d="M12 7V12" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                    <circle cx="12" cy="17" r="1" fill="currentColor"/>
+                  </svg>
+                </div>
+                <div className="error-content">
+                  <p className="error-title">Error de inicio de sesión</p>
+                  <p className="error-message">{error}</p>
+                </div>
+              </div>
+            )}
+
             <div className="form-group">
               <input
                 type="email"

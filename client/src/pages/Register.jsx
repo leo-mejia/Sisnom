@@ -45,14 +45,14 @@ const Register = () => {
 
     setLoading(true);
 
-    try {
+try {
       const response = await register({
         nombres: formData.nombres,
         apellidos: formData.apellidos,
         email: formData.email,
         password: formData.password,
-        tipoDocumento: formData.tipoDocumento,
-        numeroDocumento: formData.numeroDocumento,
+        tipoDoc: formData.tipoDocumento,
+        numeroDoc: formData.numeroDocumento,
         telefono: formData.telefono,
         direccion: formData.direccion,
         cargo: formData.cargo,

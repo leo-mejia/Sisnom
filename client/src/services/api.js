@@ -155,6 +155,79 @@ export const updateRequestStatus = async (id, estado) => {
   return response.json();
 };
 
+// Reports API
+export const getNominaReport = async (periodo) => {
+  const url = periodo ? `/reportes/nomina?periodo=${periodo}` : '/reportes/nomina';
+  const response = await authenticatedFetch(url);
+  if (!response) return { success: false };
+  return response.json();
+};
+
+export const getAsistenciaReport = async (mes, empleadoId) => {
+  let url = '/reportes/asistencia';
+  const params = new URLSearchParams();
+  if (mes) params.append('mes', mes);
+  if (empleadoId) params.append('empleadoId', empleadoId);
+  if (params.toString()) url += '?' + params.toString();
+  
+  const response = await authenticatedFetch(url);
+  if (!response) return { success: false };
+  return response.json();
+};
+
+export const getDepartamentosReport = async () => {
+  const response = await authenticatedFetch('/reportes/departamentos');
+  if (!response) return { success: false };
+  return response.json();
+};
+
+export const getSummaryReport = async () => {
+  const response = await authenticatedFetch('/reportes/resumen');
+  if (!response) return { success: false };
+  return response.json();
+};
+
+// Nomina API - Full payroll management
+export const getPeriodos = async () => {
+  const response = await authenticatedFetch('/nomina/periodos');
+  if (!response) return [];
+  return response.json();
+};
+
+export const createNominaPeriod = async (data) => {
+  const response = await authenticatedFetch('/nomina/periodo', {
+    method: 'POST',
+    body: JSON.stringify(data)
+  });
+  return response.json();
+};
+
+export const processNomina = async (periodoId) => {
+  const response = await authenticatedFetch(`/nomina/procesar/${periodoId}`, {
+    method: 'POST'
+  });
+  return response.json();
+};
+
+export const getNominaByPeriod = async (periodoId) => {
+  const response = await authenticatedFetch(`/nomina/periodo/${periodoId}`);
+  if (!response) return null;
+  return response.json();
+};
+
+export const closeNominaPeriod = async (periodoId) => {
+  const response = await authenticatedFetch(`/nomina/cerrar/${periodoId}`, {
+    method: 'POST'
+  });
+  return response.json();
+};
+
+export const downloadDesprendible = async (periodo) => {
+  const response = await authenticatedFetch(`/nomina/pdf/${periodo}`);
+  if (!response) return null;
+  return response.blob();
+};
+
 export const logout = () => {
   localStorage.removeItem('token');
   localStorage.removeItem('rol');
@@ -181,6 +254,16 @@ export default {
   createRequest,
   getPendingRequests,
   updateRequestStatus,
+  getNominaReport,
+  getAsistenciaReport,
+  getDepartamentosReport,
+  getSummaryReport,
+  getPeriodos,
+  createNominaPeriod,
+  processNomina,
+  getNominaByPeriod,
+  closeNominaPeriod,
+  downloadDesprendible,
   logout
 };
 

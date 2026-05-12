@@ -1,15 +1,14 @@
 package com.sisnom.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+
 @Entity
 @Table(name = "contrato")
-@Data
-@NoArgsConstructor
 public class Contrato {
 
     @Id
@@ -40,4 +39,26 @@ public class Contrato {
 
     public enum TipoContrato { fijo, indefinido, obra_labor, aprendizaje }
     public enum Estado { activo, inactivo, finalizado }
+
+    // Getters and Setters
+    public Integer getIdContrato() { return idContrato; }
+    public void setIdContrato(Integer idContrato) { this.idContrato = idContrato; }
+    
+    public Empleado getEmpleado() { return empleado; }
+    public void setEmpleado(Empleado empleado) { this.empleado = empleado; }
+    
+    public TipoContrato getTipoContrato() { return tipoContrato; }
+    public void setTipoContrato(TipoContrato tipoContrato) { this.tipoContrato = tipoContrato; }
+    
+    public LocalDate getFechaInicio() { return fechaInicio; }
+    public void setFechaInicio(LocalDate fechaInicio) { this.fechaInicio = fechaInicio; }
+    
+    public LocalDate getFechaFin() { return fechaFin; }
+    public void setFechaFin(LocalDate fechaFin) { this.fechaFin = fechaFin; }
+    
+    public BigDecimal getSalarioBase() { return salarioBase; }
+    public void setSalarioBase(BigDecimal salarioBase) { this.salarioBase = salarioBase; }
+    
+    public Estado getEstado() { return estado; }
+    public void setEstado(Estado estado) { this.estado = estado; }
 }

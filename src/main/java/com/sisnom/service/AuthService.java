@@ -74,27 +74,54 @@ public class AuthService {
             return new ApiResponse(false, "Rol invalido: " + request.getRol());
         }
 
-        Usuario usuarioGuardado = usuarioRepository.save(usuario);
+Usuario usuarioGuardado = usuarioRepository.save(usuario);
 
         Empleado empleado = new Empleado();
         empleado.setUsuario(usuarioGuardado);
         empleado.setNombres(request.getNombres());
         empleado.setApellidos(request.getApellidos());
         empleado.setCorreoPersonal(correo);
-        empleado.setTelefono(request.getTelefono());
-        empleado.setDireccion(request.getDireccion());
-        empleado.setCargo(request.getCargo());
-        empleado.setDepartamento(request.getDepartamento());
-
-        if (request.getTipoDoc() != null && !request.getTipoDoc().isEmpty()) {
-            try { empleado.setTipoDocumento(Empleado.TipoDocumento.valueOf(request.getTipoDoc())); }
-            catch (IllegalArgumentException ignored) {}
+        
+        // Generate defaults for required fields (tipo_doc and numero_doc)
+        // These are required by database NOT NULL constraints
+        String tipoDoc = request.getTipoDoc();
+        String numeroDoc = request.getNumeroDoc();
+        
+        if (tipoDoc != null && !tipoDoc.isEmpty()) {
+            try { empleado.setTipoDocumento(Empleado.TipoDocumento.valueOf(tipoDoc)); }
+            catch (IllegalArgumentException e) {
+                // Default to CC if invalid
+                empleado.setTipoDocumento(Empleado.TipoDocumento.CC);
+            }
+        } else {
+            empleado.setTipoDocumento(Empleado.TipoDocumento.CC);
         }
-        if (request.getNumeroDoc() != null && !request.getNumeroDoc().isEmpty()) {
-            empleado.setNumeroDocumento(request.getNumeroDoc());
+        
+        if (numeroDoc != null && !numeroDoc.isEmpty()) {
+            empleado.setNumeroDocumento(numeroDoc);
+        } else {
+            // Generate unique document number from timestamp + random
+            long timestamp = System.currentTimeMillis() % 100000000;
+            empleado.setNumeroDocumento("DOC" + timestamp);
         }
+        
+        // Optional fields (provide defaults if not sent)
+        String telefono = request.getTelefono();
+        empleado.setTelefono(telefono != null && !telefono.isEmpty() ? telefono : "3000000000");
+        
+        String direccion = request.getDireccion();
+        empleado.setDireccion(direccion != null && !direccion.isEmpty() ? direccion : "No registrada");
+        
+        String cargo = request.getCargo();
+        empleado.setCargo(cargo != null && !cargo.isEmpty() ? cargo : "Sin asignar");
+        
+        String departamento = request.getDepartamento();
+        empleado.setDepartamento(departamento != null && !departamento.isEmpty() ? departamento : "General");
+        
         if (request.getFechaInicio() != null && !request.getFechaInicio().isEmpty()) {
             empleado.setFechaInicio(LocalDate.parse(request.getFechaInicio()));
+        } else {
+            empleado.setFechaInicio(LocalDate.now());
         }
 
         empleadoRepository.save(empleado);

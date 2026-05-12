@@ -47,11 +47,12 @@ CREATE TABLE IF NOT EXISTS nomina (
     id_empleado INT NOT NULL,
     periodo_inicio DATE NOT NULL,
     periodo_fin DATE NOT NULL,
-    total_devengado DECIMAL(10,2) NOT NULL,
+    total_devengado DECIMAL(10,2) NOT NULL DEFAULT 0,
     deducciones DECIMAL(10,2) DEFAULT 0,
     bonificaciones DECIMAL(10,2) DEFAULT 0,
-    total_pagado DECIMAL(10,2) GENERATED ALWAYS AS (total_devengado - deducciones + bonificaciones) STORED,
+    total_pagado DECIMAL(10,2) DEFAULT 0,
     fecha_pago DATE,
+    estado ENUM('borrador', 'procesada', 'pagada') DEFAULT 'borrador',
     FOREIGN KEY (id_empleado) REFERENCES empleado(id_empleado)
         ON DELETE CASCADE ON UPDATE CASCADE
 );

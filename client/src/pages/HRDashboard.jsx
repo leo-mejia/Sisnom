@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { getEmployees, updateEmployeeStatus, getPendingRequests, updateRequestStatus, getEmployeeAttendance } from '../services/api';
+import { getEmployees, updateEmployeeStatus, getPendingRequests, updateRequestStatus, getEmployeeAttendance, getNominaReport, getPeriodos, getNominaByPeriod, processNomina, createNominaPeriod, closeNominaPeriod } from '../services/api';
 
 const HRDashboard = () => {
   const { logout: authLogout } = useAuth();

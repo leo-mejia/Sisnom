@@ -808,6 +808,65 @@ body {
   padding-right: 32px;
 }
 
+/* Error Alert */
+.error-alert {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  margin-bottom: 24px;
+  background-color: #ffebee;
+  border-radius: 12px;
+  border: 1px solid #ef4444;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.error-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #ffcdd2;
+  color: #ef4444;
+  flex-shrink: 0;
+}
+
+.error-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.error-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+}
+
+.error-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #c62828;
+  margin-bottom: 4px;
+}
+
+.error-message {
+  font-size: 13px;
+  color: #ef4444;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .sidebar {
@@ -836,9 +895,217 @@ body {
     padding: 20px 20px 100px;
   }
 
-  .cards-grid,
+.cards-grid,
   .profile-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 16px;
+  padding: 32px;
+  width: 90%;
+  max-width: 560px;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-content h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  color: #1a1a1a;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 16px;
+}
+
+.modal-content h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 16px 0 12px;
+}
+
+.modal-content p {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.modal-content ul {
+  padding-left: 20px;
+  margin-bottom: 16px;
+}
+
+.modal-content li {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.modal-content .btn {
+  margin-top: 16px;
+  margin-right: 8px;
+}
+
+/* FAQ & Lists */
+.faq-list, .roles-list, .backups-list, .audit-list, .contact-content, .docs-content {
+  margin-bottom: 20px;
+}
+
+.faq-item {
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: #fafafa;
+  margin-bottom: 12px;
+}
+
+.faq-item:hover {
+  background: #f5f5f5;
+  border-color: #ccc;
+}
+
+.faq-question {
+  font-weight: 600;
+  color: #1a1a1a;
+  font-size: 14px;
+}
+
+.faq-answer {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e0e0e0;
+  color: #666;
+  font-size: 14px;
+}
+
+.role-item {
+  padding: 16px;
+  background: #fafafa;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+  margin-bottom: 12px;
+}
+
+.role-item strong {
+  color: #1a1a1a;
+  font-size: 15px;
+}
+
+.role-item > div {
+  color: #666;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.perm-list {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #888;
+  padding: 8px;
+  background: #fff;
+  border-radius: 6px;
+}
+
+.audit-list, .backups-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.audit-list p, .backups-list p {
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 12px;
+}
+
+.audit-list ul, .backups-list ul {
+  background: #fafafa;
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid #e0e0e0;
+}
+
+.audit-list li, .backups-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 13px;
+  color: #666;
+}
+
+.audit-list li:last-child, .backups-list li:last-child {
+  border-bottom: none;
+}
+
+.contact-content strong {
+  color: #1a1a1a;
+}
+
+.contact-content textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 100px;
+}
+
+.contact-content textarea:focus {
+  outline: none;
+  border-color: #000;
+}
+
+.docs-content {
+  line-height: 1.7;
+}
+
+.docs-content h4 {
+  margin-top: 20px;
+  margin-bottom: 12px;
+}
+
+/* Responsive Modal Fix */
+@media (max-width: 768px) {
+  .modal-content {
+    width: 95%;
+    max-height: 85vh;
+    padding: 20px;
+  }
+  
+  .modal-content h3 {
+    font-size: 18px;
   }
 }
 
