@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_light">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="@color/white">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="24dp">
+
+                    <!-- Header -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="12dp">
+
+                        <ImageButton
+                            android:id="@+id/btn_back"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:src="@android:drawable/ic_menu_revert"
+                            android:contentDescription="Volver"
+                            app:tint="@color/black" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_marginStart="12dp">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Registro de Empleado"
+                                android:textColor="@color/black"
+                                android:textSize="18sp"
+                                android:textStyle="bold" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Complete los campos para registrarse en SISNOM"
+                                android:textColor="@color/gray_500"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/gray_200"
+                        android:layout_marginBottom="24dp" />
+
+                    <!-- SECCIÓN 1 -->
+                    <TextView style="@style/TextStyle.SectionHeader" android:text="CONFIGURACIÓN DE USUARIO" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginEnd="8dp">
+                            <TextView style="@style/TextStyle.Label" android:text="Rol en Sistema *" />
+                            <Spinner android:id="@+id/spinner_rol" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/input_background" />
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                            <TextView style="@style/TextStyle.Label" android:text="Contraseña *" />
+                            <EditText android:id="@+id/et_password" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/input_background" android:inputType="textPassword" android:paddingHorizontal="12dp" android:textSize="14sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <TextView style="@style/TextStyle.Label" android:text="Confirmar Contraseña *" android:layout_marginTop="12dp"/>
+                    <EditText android:id="@+id/et_confirm_password" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/input_background" android:inputType="textPassword" android:paddingHorizontal="12dp" android:textSize="14sp" android:layout_marginBottom="24dp" />
+
+                    <!-- SECCIÓN 2 -->
+                    <TextView style="@style/TextStyle.SectionHeader" android:text="IDENTIFICACIÓN" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginEnd="8dp">
+                            <TextView style="@style/TextStyle.Label" android:text="Nombres *" />
+                            <EditText android:id="@+id/et_nombres" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/input_background" android:hint="Nombres completos" android:paddingHorizontal="12dp" android:textSize="14sp" />
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                            <TextView style="@style/TextStyle.Label" android:text="Apellidos *" />
+                            <EditText android:id="@+id/et_apellidos" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/input_background" android:hint="Apellidos completos" android:paddingHorizontal="12dp" android:textSize="14sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false" android:layout_marginTop="12dp">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginEnd="8dp">
+                            <TextView style="@style/TextStyle.Label" android:text="Tipo de Documento *" />
+                            <Spinner android:id="@+id/spinner_tipo_doc" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/input_background" />
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                            <TextView style="@style/TextStyle.Label" android:text="Número de Documento *" />
+                            <EditText android:id="@+id/et_numero_doc" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/input_background" android:hint="Sin puntos ni comas" android:paddingHorizontal="12dp" android:textSize="14sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- SECCIÓN 3 -->
+                    <TextView style="@style/TextStyle.SectionHeader" android:text="INFORMACIÓN DE CONTACTO" android:layout_marginTop="24dp" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginEnd="8dp">
+                            <TextView style="@style/TextStyle.Label" android:text="Email Corporativo / Personal" />
+                            <EditText android:id="@+id/et_email" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/input_background" android:hint="correo@ejemplo.com" android:inputType="textEmailAddress" android:paddingHorizontal="12dp" android:textSize="14sp" />
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                            <TextView style="@style/TextStyle.Label" android:text="Teléfono / Celular" />
+                            <EditText android:id="@+id/et_telefono" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/input_background" android:hint="Ej. 3101234567" android:inputType="phone" android:paddingHorizontal="12dp" android:textSize="14sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <TextView style="@style/TextStyle.Label" android:text="Dirección de Residencia" android:layout_marginTop="12dp"/>
+                    <EditText android:id="@+id/et_direccion" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/input_background" android:hint="Calle, Carrera, Ciudad, Barrio" android:paddingHorizontal="12dp" android:textSize="14sp" android:layout_marginBottom="24dp" />
+
+                    <!-- SECCIÓN 4 -->
+                    <TextView style="@style/TextStyle.SectionHeader" android:text="DATOS DE EMPRESA" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginEnd="8dp">
+                            <TextView style="@style/TextStyle.Label" android:text="Cargo Asignado" />
+                            <EditText android:id="@+id/et_cargo" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/input_background" android:hint="Cargo..." android:paddingHorizontal="12dp" android:textSize="14sp" />
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                            <TextView style="@style/TextStyle.Label" android:text="Departamento" />
+                            <EditText android:id="@+id/et_departamento" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/input_background" android:hint="Departamento..." android:paddingHorizontal="12dp" android:textSize="14sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <TextView style="@style/TextStyle.Label" android:text="Fecha de Inicio (Ingreso)" android:layout_marginTop="12dp"/>
+                    <EditText android:id="@+id/et_fecha_inicio" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/input_background" android:hint="DD/MM/AAAA" android:paddingHorizontal="12dp" android:textSize="14sp" android:layout_marginBottom="32dp" android:focusable="false" android:clickable="true" />
+
+                    <ProgressBar android:id="@+id/progress_bar" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" android:layout_marginBottom="16dp" />
+                    <TextView android:id="@+id/tv_error" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/danger" android:gravity="center" android:visibility="gone" android:layout_marginBottom="16dp" />
+
+                    <!-- Botones -->
+                    <Button
+                        android:id="@+id/btn_discard"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:text="Descartar"
+                        android:textAllCaps="false"
+                        android:textColor="@color/black"
+                        android:backgroundTint="@color/gray_200"
+                        android:layout_marginBottom="12dp"
+                        app:cornerRadius="12dp" />
+
+                    <Button
+                        android:id="@+id/btn_register"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:text="Finalizar Registro"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white"
+                        android:backgroundTint="@color/black"
+                        app:cornerRadius="12dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="SISNOM © 2026 - Módulo de Registro"
+                        android:textColor="@color/gray_500"
+                        android:textSize="10sp"
+                        android:gravity="center"
+                        android:layout_marginTop="24dp" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

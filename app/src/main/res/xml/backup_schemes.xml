@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<backup-scheme>
+    <path-backup path="." requires-device-unlock="false" />
+</backup-scheme>

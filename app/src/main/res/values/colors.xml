@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Colors -->
+    <color name="primary">#000000</color>
+    <color name="primary_dark">#333333</color>
+    <color name="secondary">#666666</color>
+    
+    <!-- Status Colors -->
+    <color name="success">#22c55e</color>
+    <color name="danger">#ef4444</color>
+    <color name="warning">#f59e0b</color>
+    <color name="info">#3b82f6</color>
+    
+    <!-- Neutral Colors -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="bg_light">#f5f5f5</color>
+    <color name="gray_100">#f8f9fa</color>
+    <color name="gray_200">#e9ecef</color>
+    <color name="gray_300">#dee2e6</color>
+    <color name="gray_500">#6c757d</color>
+    <color name="gray_700">#495057</color>
+    <color name="text_primary">#1a1a1a</color>
+    <color name="text_secondary">#666666</color>
+    <color name="border">#e0e0e0</color>
+    
+    <!-- Legacy -->
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="accent_teal">#14B8A6</color>
+    <color name="red_500">#EF4444</color>
+</resources>

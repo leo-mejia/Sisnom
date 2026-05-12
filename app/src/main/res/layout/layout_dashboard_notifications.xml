@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Notificaciones"
+        android:textColor="@color/black"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="12dp" />
+
+    <!-- Notificación 1 -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="1dp"
+        app:cardBackgroundColor="@color/white"
+        android:layout_marginBottom="12dp">
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp">
+            <ImageView android:id="@+id/icon_notif_1" android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_send" app:tint="@color/black" />
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:layout_toEndOf="@id/icon_notif_1" android:layout_marginStart="12dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Nuevo pago procesado" android:textStyle="bold" android:textColor="@color/black" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tu pago de Marzo ha sido depositado" android:textSize="12sp" android:textColor="@color/gray_500" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Hace 2 horas" android:textSize="10sp" android:textColor="@color/gray_500" android:layout_marginTop="4dp" />
+            </LinearLayout>
+        </RelativeLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Notificación 2 -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="1dp"
+        app:cardBackgroundColor="@color/white"
+        android:layout_marginBottom="12dp">
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp">
+            <ImageView android:id="@+id/icon_notif_2" android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_call" app:tint="@color/black" />
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:layout_toEndOf="@id/icon_notif_2" android:layout_marginStart="12dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Solicitud aprobada" android:textStyle="bold" android:textColor="@color/black" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tu permiso del 20/03 ha sido aprobado" android:textSize="12sp" android:textColor="@color/gray_500" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Hace 1 día" android:textSize="10sp" android:textColor="@color/gray_500" android:layout_marginTop="4dp" />
+            </LinearLayout>
+        </RelativeLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Notificación 3 -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="1dp"
+        app:cardBackgroundColor="@color/white"
+        android:layout_marginBottom="12dp">
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp">
+            <ImageView android:id="@+id/icon_notif_3" android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_popup_reminder" app:tint="@color/black" />
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:layout_toEndOf="@id/icon_notif_3" android:layout_marginStart="12dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Recordatorio asistencia" android:textStyle="bold" android:textColor="@color/black" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="No has registrado tu entrada hoy" android:textSize="12sp" android:textColor="@color/gray_500" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Hace 4 horas" android:textSize="10sp" android:textColor="@color/gray_500" android:layout_marginTop="4dp" />
+            </LinearLayout>
+        </RelativeLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+</LinearLayout>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sisnom</string>
+    <string name="login_title">Sistema de Nómina Empresarial</string>
+    <string name="email_hint">Correo electrónico</string>
+    <string name="password_hint">Contraseña</string>
+    <string name="login_button">Iniciar Sesión</string>
+    <string name="remember_me">Recordarme</string>
+    <string name="forgot_password">¿Olvidó su contraseña?</string>
+    <string name="no_account">¿No tiene cuenta? Regístrese</string>
+    <string name="register_button">Registrarse</string>
+    <string name="back_to_login">Volver al inicio de sesión</string>
+
+    <string name="navigation_drawer_open">Abrir menú lateral</string>
+    <string name="navigation_drawer_close">Cerrar menú lateral</string>
+
+    <string-array name="tipo_doc_array">
+        <item>Cédula</item>
+        <item>Pasaporte</item>
+        <item>Otro</item>
+    </string-array>
+    
+    <string-array name="rol_array">
+        <item>empleado</item>
+        <item>recursos_humanos</item>
+        <item>contador</item>
+        <item>admin</item>
+    </string-array>
+</resources>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Solicitudes"
+        android:textColor="@color/black"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="12dp" />
+
+    <!-- Vacaciones -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="1dp"
+        app:cardBackgroundColor="@color/white"
+        android:layout_marginBottom="12dp">
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp">
+            <ImageView android:id="@+id/icon_vacation" android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_today" app:tint="@color/black" />
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:layout_toEndOf="@id/icon_vacation" android:layout_marginStart="12dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Vacaciones" android:textStyle="bold" android:textColor="@color/black" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Solicita días de vacaciones" android:textSize="12sp" android:textColor="@color/gray_500" />
+            </LinearLayout>
+            <Button android:layout_width="wrap_content" android:layout_height="40dp" android:text="Nueva Solicitud" android:textAllCaps="false" android:layout_alignParentEnd="true" android:backgroundTint="@color/white" android:textColor="@color/black" style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+        </RelativeLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Permisos -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="1dp"
+        app:cardBackgroundColor="@color/white"
+        android:layout_marginBottom="12dp">
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp">
+            <ImageView android:id="@+id/icon_permits" android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_edit" app:tint="@color/black" />
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:layout_toEndOf="@id/icon_permits" android:layout_marginStart="12dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Permisos" android:textStyle="bold" android:textColor="@color/black" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Solicita permiso laboral" android:textSize="12sp" android:textColor="@color/gray_500" />
+            </LinearLayout>
+            <Button android:layout_width="wrap_content" android:layout_height="40dp" android:text="Nueva Solicitud" android:textAllCaps="false" android:layout_alignParentEnd="true" android:backgroundTint="@color/white" android:textColor="@color/black" style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+        </RelativeLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Incapacidad -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="1dp"
+        app:cardBackgroundColor="@color/white"
+        android:layout_marginBottom="24dp">
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp">
+            <ImageView android:id="@+id/icon_disability" android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_delete" app:tint="@color/black" />
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:layout_toEndOf="@id/icon_disability" android:layout_marginStart="12dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Incapacidad" android:textStyle="bold" android:textColor="@color/black" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Reporta incapacidad médica" android:textSize="12sp" android:textColor="@color/gray_500" />
+            </LinearLayout>
+            <Button android:layout_width="wrap_content" android:layout_height="40dp" android:text="Nueva Solicitud" android:textAllCaps="false" android:layout_alignParentEnd="true" android:backgroundTint="@color/white" android:textColor="@color/black" style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+        </RelativeLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Tabla Mis Solicitudes -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Mis Solicitudes"
+        android:textColor="@color/black"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="12dp" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="1dp"
+        app:cardBackgroundColor="@color/white">
+
+        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TableLayout android:id="@+id/table_requests" android:layout_width="wrap_content" android:layout_height="wrap_content" android:padding="16dp">
+                <TableRow android:background="@color/gray_100" android:padding="8dp">
+                    <TextView android:text="Tipo" android:textStyle="bold" android:padding="8dp" android:textSize="12sp" />
+                    <TextView android:text="Fecha Inicio" android:textStyle="bold" android:padding="8dp" android:textSize="12sp" />
+                    <TextView android:text="Fecha Fin" android:textStyle="bold" android:padding="8dp" android:textSize="12sp" />
+                    <TextView android:text="Motivo" android:textStyle="bold" android:padding="8dp" android:textSize="12sp" />
+                    <TextView android:text="Estado" android:textStyle="bold" android:padding="8dp" android:textSize="12sp" />
+                </TableRow>
+                <!-- Filas se llenarán dinámicamente -->
+            </TableLayout>
+        </HorizontalScrollView>
+    </com.google.android.material.card.MaterialCardView>
+
+</LinearLayout>

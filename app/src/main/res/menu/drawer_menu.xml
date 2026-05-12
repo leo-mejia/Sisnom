@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_inicio"
+            android:icon="@drawable/ic_nav_home"
+            android:title="Inicio" />
+        <item
+            android:id="@+id/nav_nomina"
+            android:icon="@drawable/ic_nav_payroll"
+            android:title="Nómina" />
+        <item
+            android:id="@+id/nav_solicitudes"
+            android:icon="@drawable/ic_nav_requests"
+            android:title="Solicitudes" />
+        <item
+            android:id="@+id/nav_asistencia"
+            android:icon="@drawable/ic_nav_attendance"
+            android:title="Asistencia" />
+        <item
+            android:id="@+id/nav_notificaciones"
+            android:icon="@drawable/ic_nav_notifications"
+            android:title="Notificaciones" />
+        <item
+            android:id="@+id/nav_soporte"
+            android:icon="@drawable/ic_nav_support"
+            android:title="Ayuda y Soporte" />
+    </group>
+</menu>

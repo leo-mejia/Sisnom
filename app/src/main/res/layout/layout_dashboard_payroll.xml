@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Nómina"
+        android:textColor="@color/black"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="12dp" />
+
+    <!-- Resumen de Nómina -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="1dp"
+        app:cardBackgroundColor="@color/white"
+        android:layout_marginBottom="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Resumen del Mes"
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:layout_marginBottom="16dp" />
+
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="2">
+
+                <LinearLayout android:orientation="vertical" android:layout_columnWeight="1" android:layout_marginBottom="16dp">
+                    <TextView android:text="SALARIO BASE" android:textSize="10sp" android:textColor="@color/gray_500" android:textStyle="bold" />
+                    <TextView android:text="$ 2.500.000" android:textSize="14sp" android:textColor="@color/black" android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout android:orientation="vertical" android:layout_columnWeight="1" android:layout_marginBottom="16dp">
+                    <TextView android:text="DEDUCCIONES" android:textSize="10sp" android:textColor="@color/gray_500" android:textStyle="bold" />
+                    <TextView android:text="$ 250.000" android:textSize="14sp" android:textColor="@color/danger" android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout android:orientation="vertical" android:layout_columnWeight="1">
+                    <TextView android:text="NETO A PAGAR" android:textSize="10sp" android:textColor="@color/gray_500" android:textStyle="bold" />
+                    <TextView android:text="$ 2.250.000" android:textSize="16sp" android:textColor="@color/success" android:textStyle="bold" />
+                </LinearLayout>
+
+            </GridLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Desprendibles de Pago"
+        android:textColor="@color/black"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="12dp" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="1dp"
+        app:cardBackgroundColor="@color/white">
+
+        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TableLayout android:id="@+id/table_payroll" android:layout_width="wrap_content" android:layout_height="wrap_content" android:padding="16dp">
+                <TableRow android:background="@color/gray_100" android:padding="8dp">
+                    <TextView android:text="Mes" android:textStyle="bold" android:padding="12dp" android:textSize="12sp" android:textColor="@color/black" />
+                    <TextView android:text="Año" android:textStyle="bold" android:padding="12dp" android:textSize="12sp" android:textColor="@color/black" />
+                    <TextView android:text="Monto" android:textStyle="bold" android:padding="12dp" android:textSize="12sp" android:textColor="@color/black" />
+                    <TextView android:text="Acción" android:textStyle="bold" android:padding="12dp" android:textSize="12sp" android:textColor="@color/black" />
+                </TableRow>
+                <TableRow android:padding="8dp">
+                    <TextView android:text="Abril" android:padding="12dp" android:textSize="12sp" />
+                    <TextView android:text="2024" android:padding="12dp" android:textSize="12sp" />
+                    <TextView android:text="$ 2.250.000" android:padding="12dp" android:textSize="12sp" />
+                    <TextView android:text="Ver PDF" android:textColor="@color/info" android:padding="12dp" android:textSize="12sp" android:textStyle="bold" clickable="true" />
+                </TableRow>
+            </TableLayout>
+        </HorizontalScrollView>
+    </com.google.android.material.card.MaterialCardView>
+
+</LinearLayout>
